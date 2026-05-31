@@ -1,0 +1,151 @@
+:root {
+  color: #5f3046;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #ffe8f0;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+button {
+  font: inherit;
+}
+
+.app {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 100svh;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.96) 0 8%, transparent 19%),
+    radial-gradient(circle at 84% 22%, rgba(255, 238, 248, 0.9) 0 7%, transparent 18%),
+    linear-gradient(180deg, #ffe3ee 0%, #fff6fb 47%, #ffd4e4 100%);
+  transition: background 450ms ease;
+}
+
+.app::before {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  background:
+    radial-gradient(circle at 28% 68%, rgba(255, 141, 190, 0.18), transparent 18%),
+    radial-gradient(circle at 72% 76%, rgba(189, 242, 220, 0.2), transparent 16%);
+  opacity: 0.85;
+}
+
+.app--night {
+  color: #fff0f7;
+  background:
+    radial-gradient(circle at 18% 16%, rgba(255, 243, 198, 0.72) 0 3.5%, transparent 8%),
+    radial-gradient(circle at 74% 18%, rgba(255, 203, 225, 0.32), transparent 18%),
+    linear-gradient(180deg, #201735 0%, #3a2a58 52%, #7a4774 100%);
+}
+
+.scene-shell {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+}
+
+.scene-shell canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.controls {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 5;
+  display: flex;
+  gap: 10px;
+  padding: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.64);
+  border-radius: 999px;
+  background: rgba(255, 248, 252, 0.68);
+  box-shadow: 0 16px 38px rgba(117, 52, 82, 0.18);
+  backdrop-filter: blur(14px);
+}
+
+.icon-button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  color: #8a3a5d;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: inset 0 -2px 8px rgba(255, 145, 188, 0.16);
+  cursor: pointer;
+  transition:
+    transform 160ms ease,
+    background 160ms ease,
+    color 160ms ease;
+}
+
+.icon-button:hover {
+  color: #ff4f9a;
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+
+.icon-button:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.icon-button:focus-visible {
+  outline: 3px solid rgba(255, 94, 160, 0.4);
+  outline-offset: 3px;
+}
+
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  color: #a14069;
+  font-size: clamp(0.95rem, 2.8vw, 1.15rem);
+  letter-spacing: 0;
+  background: linear-gradient(180deg, #ffe3ee, #fff7fb);
+}
+
+@media (max-width: 680px) {
+  .controls {
+    right: 50%;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    transform: translateX(50%);
+  }
+
+  .icon-button {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app,
+  .icon-button {
+    transition: none;
+  }
+}
